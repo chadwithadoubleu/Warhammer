@@ -32,7 +32,7 @@ public class FactionPicker extends JFrame {
 	 * Launch the application.
 	 */
 	public static void main(String[] args) 
-	{
+	{//A Test to see if Jeff is real.
 		EventQueue.invokeLater(new Runnable() 
 		{
 			public void run() 
