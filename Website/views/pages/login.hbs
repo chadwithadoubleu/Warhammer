@@ -77,8 +77,23 @@
                               <div id="Strategems">
                                 <style>
                                     .ShowFluff{display: none;} #Strategems{font-size: 16px;} .str10CP{font-size: 16px !important;}
-                                    
+                            #Strategems .Columns2
+                            {
+                              font-size: 18px !important;
+                            }     
+                            #Strategems 
+                            {
+                              font-size: 0px;
+                            }     
+                            #Strategems text
+                            {
+                              font-size: 0px;
+                            }         
                             text
+                            {
+                              display:none !important;
+                            }       
+                            .text
                             {
                               display:none !important;
                             }
@@ -294,7 +309,12 @@ let keepSet2 = new Set();
     }
   });
 
-removeTextNodesOutsideDivs(document.body.querySelector("#Strategems").querySelector("wrapper2").querySelector("wrapper"));
+removeTextNodesOutsideDivs(document.body.querySelector("#Strategems").querySelector("#wrapper2").querySelector("#wrapper"));
+removeTextNodesOutsideDivs(document.body.querySelector("#Strategems").querySelector("#wrapper2"));
+removeTextNodesOutsideDivs(document.body.querySelector("#Strategems"));
+const mainContainer = document.getElementById('main');
+
+removeTextNodesOutsideDivs(document.getElementById('#Strategems').getElementById('#wrapper2').getElementById('#wrapper'));
 });
 
 
@@ -317,6 +337,41 @@ function removeTextNodesOutsideDivs(node = document.body) {
         removeTextNodesOutsideDivs(child);
       }
     }
+  }
+}
+
+
+function removeTextOutsideTextDivs(container) {
+  const walker = document.createTreeWalker(
+    container,
+    NodeFilter.SHOW_TEXT,
+    {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+
+        // Traverse upward to see if this node is within a '.text' element
+        let current = node.parentNode;
+        while (current && current !== container) {
+          if (current.classList && current.classList.contains('text')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          current = current.parentNode;
+        }
+
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    },
+    false
+  );
+
+  const nodesToRemove = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    nodesToRemove.push(node);
+  }
+
+  for (const n of nodesToRemove) {
+    n.nodeValue = '';
   }
 }
 

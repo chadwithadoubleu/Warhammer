@@ -93,24 +93,6 @@ app.get('/Make-Peeps', (req, res) =>
     {
       var _units = [];
 
-      //_units[0] = 
-      /*fetch('pages/Legionaries.html')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.text();
-      })
-      .then(text => {
-        console.log(text);
-        _units[0] = text;
-        // Process the text data here
-      })
-      .catch(error => {
-        console.error('There was a problem fetching the file:', error);
-      });*/
-
-      //_units[0] = ""
       res.render('pages/login',{armyName: 'Jeff', units: _units, strats: ['<p>FFFFFFFFFFF<\p>']});
     });
 
@@ -132,8 +114,7 @@ app.post('/Make-Peeps', async (req, res) =>
 
 
 
-
-
+  
   lines = armyList.split('\r\n');
   lines = lines.filter(str => str !== "");
   console.log(lines);
@@ -145,7 +126,12 @@ app.post('/Make-Peeps', async (req, res) =>
 
   faction = lines[1];
 
-  faction = faction.substring(0,faction.length-1);
+  console.log("faction.lastIndexOf()");
+  console.log(faction.lastIndexOf(" "));
+  console.log(faction.length-1);
+  console.log("WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW");
+  if (faction.lastIndexOf(" ") == faction.length-1)
+    faction = faction.substring(0,faction.length-1);
   
   console.log(faction);
 
@@ -197,6 +183,14 @@ app.post('/Make-Peeps', async (req, res) =>
       unitNameUrl = unitNameUrl.replaceAll('-in-',"-In-");
       unitNameUrl = unitNameUrl.replaceAll('-of-',"-Of-");
       unitNameUrl = unitNameUrl.replaceAll('-with-',"-With-");
+      unitNameUrl = unitNameUrl.replaceAll('â',"-");
+      unitNameUrl = unitNameUrl.replaceAll('-the-',"-The-");
+      if (faction == "World Eaters" && unitNameUrl == "Master-Of-Executions")
+      {
+        unitNameUrl = "Master-of-Executions";
+      }
+
+
       unitNameUrl = unitNameUrl.replaceAll('Avatar-Of-Khaine',"Avatar-of-Khaine");
       
       
