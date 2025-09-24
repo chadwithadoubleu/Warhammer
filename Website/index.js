@@ -60,11 +60,23 @@ function makeSlug(name, faction = "") {
   s = s.replaceAll('-with-',"-With-");
   s = s.replaceAll('â',"-");
   s = s.replaceAll('-the-',"-The-");
-  if (faction == "World Eaters" && s == "Master-Of-Executions")
+  if (faction == "World Eaters")
   {
-    s = "Master-of-Executions";
+    s = s.replaceAll('Master-Of-Executions',"Master-of-Executions");
+    s = s.replaceAll('Daemon-Prince-Of-Khorne',"Daemon-Prince-of-Khorne");
+    s = s.replaceAll('With-Wings',"with-Wings");
+    s = s.replaceAll('Khorne-Lord-Of-Skulls',"Khorne-Lord-of-Skulls");
+    if (s.includes("Knight"))
+    {
+      s = s.replaceAll('world-eaters',"chaos-knights");
+    }
+  }
+  else if (faction == "Aeldari")
+  {
+    s = s.replaceAll('Avatar-Of-Khaine',"Avatar-of-Khaine");
   }
 
+      s = s.replaceAll('world-eaters',"chaos-knights");
 
   s = s.replaceAll('Avatar-Of-Khaine',"Avatar-of-Khaine");
       
@@ -151,7 +163,14 @@ function parseArmyText(armyText) {
       let unitSlug = makeSlug(unitName, faction);
       // some heuristics for wahapedia capitalization might be needed; keep it simple
       // example base:
-      const unitUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}/${unitSlug}`;
+      let unitUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}/${unitSlug}`;
+      if (factionUrl == "world-eaters" || factionUrl == "chaos-space-marines" || factionUrl == "death-guard" || factionUrl == "thousand-sons" || factionUrl == "chaos-daemons" || factionUrl == "emporer-s-children")
+      {
+        if (unitSlug.includes("Knight"))
+        {
+          unitUrl = `https://wahapedia.ru/wh40k10ed/factions/chaos-knights/${unitSlug}`;
+        }
+      }   
       unitUrls.push(unitUrl);
 
       // collect following attack lines (bullets ◦ or •)
