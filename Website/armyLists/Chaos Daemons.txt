@@ -1,0 +1,259 @@
+Ohio (6895 Points)
+
+Chaos Daemons
+Daemonic Incursion
+Onslaught (3,000 Points)
+
+CHARACTERS
+
+Be’lakor (375 Points)
+ • Warlord
+ • 1x Betraying Shades
+ • 1x The Blade of Shadows
+
+Bloodmaster (65 Points)
+ • 1x Blade of blood
+
+Bloodthirster (305 Points)
+ • 1x Great axe of Khorne
+ • 1x Hellfire breath
+
+Changecaster (60 Points)
+ • 1x Arcane Fireball
+ • 1x Herald combat weapon
+
+Contorted Epitome (100 Points)
+ • 1x Coiled tentacles
+ • 1x Ravaging claws
+
+Daemon Prince of Chaos (190 Points)
+ • 1x Hellforged weapons
+ • 1x Infernal cannon
+
+Daemon Prince of Chaos with Wings (180 Points)
+ • 1x Hellforged weapons
+ • 1x Infernal cannon
+
+Epidemius (80 Points)
+ • 1x Balesword and Nurgling attendants
+
+Exalted Flamer (65 Points)
+ • 1x Fire of Tzeentch
+ • 1x Flamer mouths
+
+Fateskimmer (95 Points)
+ • 1x Arcane Fireball
+ • 1x Herald combat weapon
+ • 1x Screamer bites
+
+Fluxmaster (60 Points)
+ • 1x Arcane Fireball
+ • 1x Herald combat weapon
+
+Great Unclean One (250 Points)
+ • 1x Bilesword
+ • 1x Plague flail
+ • 1x Putrid vomit
+
+Horticulous Slimux (120 Points)
+ • 1x Acidic maw
+ • 1x Lopping shears
+
+Infernal Enrapturess (60 Points)
+ • 1x Heartstring lyre
+ • 1x Ravaging claws
+
+Kairos Fateweaver (270 Points)
+ • 1x Infernal Gateway
+ • 1x Staff of Tomorrow
+
+Karanak (75 Points)
+ • 1x Brass Collar of Bloody Vengeance
+ • 1x Scalding roar
+ • 1x Soul-rending fangs
+
+Keeper of Secrets (270 Points)
+ • 1x Phantasmagoria
+ • 1x Snapping claws
+ • 1x Witstealer sword
+
+Lord of Change (260 Points)
+ • 1x Bolt of Change
+ • 1x Staff of Tzeentch
+
+Poxbringer (55 Points)
+ • 1x Foul balesword
+
+Rendmaster on Blood Throne (165 Points)
+ • 1x Attendants’ hellblades
+ • 1x Blade of blood
+
+Rotigus (250 Points)
+ • 1x Gnarlrod
+ • 1x Streams of brackish filth
+
+Shalaxi Helbane (380 Points)
+ • 1x Lash of Slaanesh
+ • 1x Pavane of Slaanesh
+ • 1x Snapping claws
+ • 1x Soulpiercer
+
+Skarbrand (305 Points)
+ • 1x Bellow of endless fury
+ • 1x Slaughter and Carnage
+
+Skullmaster (100 Points)
+ • 1x Blade of blood
+ • 1x Juggernaut’s bladed horn
+
+Skulltaker (85 Points)
+ • 1x The Slayer Sword
+
+Sloppity Bilepiper (55 Points)
+ • 1x Marotter
+
+Spoilpox Scrivener (60 Points)
+ • 1x Disgusting sneezes
+ • 1x Plaguesword and distended maw
+
+Syll’Esske (120 Points)
+ • 1x Axe of Dominion
+ • 1x Cacophonic choir
+ • 1x Scourging whip
+
+The Blue Scribes (75 Points)
+ • 1x Sharp quills
+
+The Changeling (90 Points)
+ • 1x Infernal Flames
+ • 1x The Trickster’s Staff
+
+The Masque of Slaanesh (95 Points)
+ • 1x Serrated claws
+
+Tormentbringer (140 Points)
+ • 1x Lashes of torment
+ • 1x Seeker tongues
+ • 1x Slashing claws
+
+Tranceweaver (60 Points)
+ • 1x Ravaging claws
+
+BATTLELINE
+
+Bloodletters (110 Points)
+ • 1x Bloodreaper
+ ◦ 1x Hellblade
+ • 9x Bloodletter
+ ◦ 9x Hellblade
+
+Blue Horrors (125 Points)
+ • 10x Blue Horror
+ ◦ 10x Blue claws
+ ◦ 10x Coruscating blue flames
+
+Daemonettes (100 Points)
+ • 1x Alluress
+ ◦ 1x Slashing claws
+ • 9x Daemonette
+ ◦ 9x Slashing claws
+
+Nurglings (40 Points)
+ • 3x Nurgling Swarm
+ ◦ 3x Diseased claws and teeth
+
+Pink Horrors (140 Points)
+ • 10x Pink Horror
+ ◦ 10x Coruscating pink flames
+ ◦ 10x Pink claws
+
+Plaguebearers (110 Points)
+ • 1x Plagueridden
+ ◦ 1x Plaguesword
+ • 9x Plaguebearer
+ ◦ 9x Plaguesword
+
+OTHER DATASHEETS
+
+Beasts of Nurgle (65 Points)
+ • 1x Putrid appendages
+
+Bloodcrushers (110 Points)
+ • 1x Bloodhunter
+ ◦ 1x Hellblade
+ ◦ 1x Juggernaut’s bladed horn
+ • 2x Bloodcrusher
+ ◦ 2x Hellblade
+ ◦ 2x Juggernaut’s bladed horn
+
+Burning Chariot (115 Points)
+ • 1x Fire of Tzeentch
+ • 1x Flamer mouths
+ • 1x Screamer bites
+
+Feculent Gnarlmaw (100 Points)
+
+Fiends (95 Points)
+ • 1x Blissbringer
+ ◦ 1x Barbed tail and dissecting claws
+ • 2x Fiend
+ ◦ 2x Barbed tail and dissecting claws
+
+Flamers (65 Points)
+ • 1x Pyrocaster
+ ◦ 1x Flamer mouths
+ ◦ 1x Flickering flames
+ • 2x Flamer
+ ◦ 2x Flamer mouths
+ ◦ 2x Flickering flames
+
+Flesh Hounds (75 Points)
+ • 1x Gore Hound
+ ◦ 1x Burning roar
+ ◦ 1x Collar of Khorne
+ ◦ 1x Gore-drenched fangs
+ • 4x Flesh Hound
+ ◦ 4x Collar of Khorne
+ ◦ 4x Gore-drenched fangs
+
+Hellflayers (80 Points)
+ • 1x Lashes of torment
+ • 1x Seeker tongues
+ • 1x Slashing claws
+
+Plague Drones (110 Points)
+ • 1x Plaguebringer
+ ◦ 1x Death’s heads
+ ◦ 1x Foul mouthparts
+ ◦ 1x Plaguesword
+ • 2x Plague Drone
+ ◦ 2x Death’s heads
+ ◦ 2x Foul mouthparts
+ ◦ 2x Plaguesword
+
+Screamers (80 Points)
+ • 3x Screamer
+ ◦ 3x Lamprey bite
+
+Seekers (80 Points)
+ • 1x Heartseeker
+ ◦ 1x Lashing tongue
+ ◦ 1x Slashing claws
+ • 4x Seeker
+ ◦ 4x Lashing tongue
+ ◦ 4x Slashing claws
+
+Skull Altar (105 Points)
+
+Skull Cannon (95 Points)
+ • 1x Attendants’ hellblades
+ • 1x Biting maw
+ • 1x Skull cannon
+
+Soul Grinder (180 Points)
+ • Daemonic Allegiance: Khorne
+ • 1x Harvester cannon
+ • 1x Iron claw
+ • 1x Warpsword
+
+Exported with App Version: v1.41.0 (3), Data Version: v685

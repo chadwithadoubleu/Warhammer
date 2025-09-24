@@ -1,0 +1,115 @@
+Beeg (6860 Points)
+
+Chaos Knights
+Infernal Lance
+Onslaught (3,000 Points)
+
+CHARACTERS
+
+Chaos Cerastus Knight Acheron (385 Points)
+ • 1x Acheron flame cannon
+ • 1x Reaper chainfist
+ • 1x Twin heavy bolter
+
+Chaos Cerastus Knight Atrapos (395 Points)
+ • 1x Atrapos lascutter
+ • 1x Graviton singularity cannon
+
+Chaos Cerastus Knight Castigator (385 Points)
+ • 1x Castigator bolt cannon
+ • 1x Tempest warblade
+
+Chaos Cerastus Knight Lancer (385 Points)
+ • 1x Cerastus shock lance
+
+Chaos Questoris Knight Magaera (375 Points)
+ • 1x Lightning cannon
+ • 1x Phased plasma-fusil
+ • 1x Reaper chainsword
+
+Chaos Questoris Knight Styrix (375 Points)
+ • 1x Graviton crusher
+ • 1x Reaper chainsword
+ • 1x Volkite chierovile
+
+Knight Abominant (355 Points)
+ • 1x Balemace
+ • 1x Diabolus heavy stubber
+ • 1x Electroscourge
+ • 1x Volkite combustor
+
+Knight Desecrator (365 Points)
+ • 1x Desecrator laser destructor
+ • 1x Diabolus heavy stubber
+ • 1x Reaper chainsword
+
+Knight Despoiler (375 Points)
+ • 1x Daemonbreath meltagun
+ • 1x Reaper chainsword
+ • 1x Titanic feet
+ • 1x Warpstrike claw
+
+Knight Rampager (365 Points)
+ • 1x Diabolus heavy stubber
+ • 1x Reaper chainsword
+ • 1x Warpstrike claw
+
+Knight Ruinator (375 Points)
+ • 1x Darkflame lance
+ • 1x Fellbore
+ • 1x Terrorpulse missiles
+
+Knight Tyrant (410 Points)
+ • 1x Brimstone volcano lance
+ • 1x Ectoplasma decimator
+ • 2x Gheiststrike missile launcher
+ • 1x Titanic feet
+ • 1x Twin Desecrator cannon
+ • 2x Twin daemonbreath meltagun
+
+OTHER DATASHEETS
+
+Chaos Acastus Knight Asterius (765 Points)
+ • 2x Asterius volkite culverin
+ • 1x Karacnos mortar battery
+ • 1x Titanic feet
+ • 2x Twin conversion beam cannon
+
+Chaos Acastus Knight Porphyrion (700 Points)
+ • 2x Acastus autocannon
+ • 1x Acastus ironstorm missile pod
+ • 1x Titanic feet
+ • 2x Twin magna lascannon
+
+War Dog Brigand (140 Points)
+ • 1x Armoured feet
+ • 1x Avenger chaincannon
+ • 1x Daemonbreath spear
+ • 1x Diabolus heavy stubber
+
+War Dog Executioner (130 Points)
+ • 1x Armoured feet
+ • 1x Diabolus heavy stubber
+ • 2x War Dog autocannon
+
+War Dog Huntsman (140 Points)
+ • 1x Daemonbreath spear
+ • 1x Diabolus heavy stubber
+ • 1x Reaper chaintalon
+
+War Dog Karnivore (150 Points)
+ • 1x Diabolus heavy stubber
+ • 1x Reaper chaintalon
+ • 1x Slaughterclaw
+
+War Dog Moirax (150 Points)
+ • 1x Armoured feet
+ • 1x Graviton pulsar
+ • 1x Volkite veuglaire
+
+War Dog Stalker (140 Points)
+ • 1x Avenger chaincannon
+ • 1x Diabolus heavy stubber
+ • 1x Slaughterclaw
+
+Exported with App Version: v1.41.0 (3), Data Version: v685

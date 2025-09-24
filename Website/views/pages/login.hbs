@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="./resources/css/style.css">
+    
+  <link rel="icon" type="image/png" href="GoodHead.png">
   </head>
   <body>
+    
+  <link rel="icon" type="image/png" href="GoodHead.png">
     <style>
       *
       {
@@ -36,6 +40,8 @@
                     </div>
                     <div class="accordion" id="unitAccordion">
                       {{#each units}}
+                      
+  <link rel="icon" type="image/png" href="GoodHead.png">
                         <div class="accordion-item">
                           <h2 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{@index}}" aria-expanded="false" aria-controls="collapse{{@index}}">
@@ -204,131 +210,177 @@
                 </div>        
             </div>
         </div>
+        
+  <link rel="icon" type="image/png" href="GoodHead.png">
     </div>
+    
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="./resources/js/script.js"></script>
 
  <script>
-document.addEventListener("DOMContentLoaded", function () 
-{
-  const keepSet = new Set();
 
-  document.querySelectorAll(".str10Wrap").forEach(el => {
-    // include the element and all its descendants
-    keepSet.add(el);
-    el.querySelectorAll("*").forEach(child => keepSet.add(child));
+    async function optimizeSelection() {
+    const detachmentName = document.body.querySelector("#DetachmentName")?.textContent.toLowerCase() || "";
+    const keepSet = new Set();
+    
+    const str10Wraps = document.querySelectorAll(".str10Wrap");
+    
+    // Process elements in parallel
+    await Promise.all(Array.from(str10Wraps).map(async el => {
+        // Add element and descendants
+        keepSet.add(el);
+        const descendants = el.querySelectorAll("*");
+        descendants.forEach(child => keepSet.add(child));
+        
+        // Add qualifying ancestors
+        let ancestor = el.parentElement;
+        while (ancestor) {
+            const txt = ancestor.textContent.toLowerCase();
+            if (txt.includes("core") || txt.includes(detachmentName)) {
+                keepSet.add(ancestor);
+            }
+            ancestor = ancestor.parentElement;
+        }
+    }));
+    
+    // Apply hiding in single operation
+    const strategemElements = document.querySelectorAll("#Strategems *");
+    strategemElements.forEach(el => {
+        if (!keepSet.has(el)) {
+            el.style.display = "none";
+        }
+    });
+}
 
-    // also include all ancestors (to keep layout flow)
+
+// Main thread code
+const keepSet2 = new Set();
+
+async function processBreakInsideAvoid() {
+    const elements = Array.from(document.querySelectorAll(".BreakInsideAvoid"));
+    const filteredElements = elements.filter(el => 
+        el.textContent.includes("If your Army Faction is")
+    );
+
+    // Process in chunks for better performance
+    const chunkSize = 10;
+    for (let i = 0; i < filteredElements.length; i += chunkSize) {
+        const chunk = filteredElements.slice(i, i + chunkSize);
+        
+        // Process chunk synchronously (or use Promise.all for parallel processing)
+        chunk.forEach(el => processElement(el));
+        
+        // Yield to main thread to avoid blocking
+        if (i % chunkSize === 0) {
+            await new Promise(resolve => setTimeout(resolve, 0));
+        }
+    }
+}
+
+function processElement(el) {
+    keepSet2.add(el);
+    
+    // Add descendants
+    let child = el.firstElementChild;
+    while (child) {
+        keepSet2.add(child);
+        const descendants = child.querySelectorAll('*');
+        descendants.forEach(desc => keepSet2.add(desc));
+        child = child.nextElementSibling;
+    }
+    
+    // Add ancestors
     let ancestor = el.parentElement;
     while (ancestor) {
-      
-      _detachmentName = document.body.querySelector("#DetachmentName").textContent.toLowerCase();
-      //document.body.querySelector("#DetachmentName").textContent = _detachmentName;
-  
-   //const _detachmentName = "{{DetachmentName}}";
-      if (ancestor.textContent.includes("Core") || ancestor.textContent.toLowerCase().includes(_detachmentName))
-      {
-      keepSet.add(ancestor);
-      }
-      ancestor = ancestor.parentElement;
+        keepSet2.add(ancestor);
+        ancestor = ancestor.parentElement;
     }
-  });
+}
 
-  // Hide everything else inside <body> (but not <head>)
-  document.body.querySelectorAll("#Strategems *").forEach(el => {
-    if (!keepSet.has(el)) {
-      el.style.display = "none";
+
+// Single function to optimize all three parts
+function optimizeSections() {
+    const detachmentName = document.body.querySelector("#DetachmentName")?.textContent.toLowerCase() || "";
+    
+    // Part 1: Hide ArmyRules elements
+    hideNonKeepElements("#ArmyRules", keepSet2);
+    
+    // Part 2: Build keepSet3
+    const keepSet3 = buildKeepSet3(detachmentName);
+    
+    // Part 3: Hide DetachmentRule elements
+    hideNonKeepElements("#DetachmentRule", keepSet3);
+}
+
+function hideNonKeepElements(selector, keepSet) {
+    const container = document.querySelector(selector);
+    if (!container) return;
+    
+    // Use CSS class for batch hiding
+    const styleId = `hide-${selector.replace('#', '')}`;
+    let style = document.getElementById(styleId);
+    if (!style) {
+        style = document.createElement('style');
+        style.id = styleId;
+        document.head.appendChild(style);
     }
-  });
+    
+    // Mark elements to keep
+    keepSet.forEach(el => {
+        if (container.contains(el)) {
+            el.setAttribute('data-keep', 'true');
+        }
+    });
+    
+    // Apply hiding via CSS
+    style.textContent = `${selector} *:not([data-keep="true"]) { display: none !important; }`;
+}
+
+function buildKeepSet3(detachmentName) {
+    const keepSet3 = new Set();
+    const columns2Elements = document.querySelectorAll(".Columns2");
+    
+    columns2Elements.forEach(el => {
+        const parent = el.parentElement;
+        if (!parent) return;
+        
+        const parentText = parent.textContent.toLowerCase();
+        if (parentText.includes(detachmentName) && 
+            !el.textContent.includes("If your Army Faction is") && 
+            parent.className !== "BreakInsideAvoid") {
+            
+            // Add element and descendants
+            keepSet3.add(el);
+            const descendants = el.querySelectorAll("*");
+            descendants.forEach(descendant => keepSet3.add(descendant));
+            
+            // Add ancestors
+            let ancestor = parent;
+            while (ancestor) {
+                keepSet3.add(ancestor);
+                ancestor = ancestor.parentElement;
+            }
+        }
+    });
+    
+    return keepSet3;
+}
 
 
 
-let keepSet2 = new Set();
-
-  document.querySelectorAll(".Columns2").forEach(el => {
-    // include the element and all its descendants
-    if (el.textContent.includes("If your Army Faction is"))
-    {
-    keepSet2.add(el);
-    el.querySelectorAll("*").forEach(child => keepSet2.add(child));
-
-    // also include all ancestors (to keep layout flow)
-    let ancestor = el.parentElement;
-    while (ancestor) 
-    {
-   //const _detachmentName = "{{DetachmentName}}";
-      keepSet2.add(ancestor);
-      ancestor = ancestor.parentElement;
-    }
-    }
-  });
 
 
-  document.querySelectorAll(".BreakInsideAvoid").forEach(el => {
-    // include the element and all its descendants
-    if (el.textContent.includes("If your Army Faction is"))
-    {
-    keepSet2.add(el);
-    el.querySelectorAll("*").forEach(child => keepSet2.add(child));
-
-    // also include all ancestors (to keep layout flow)
-    let ancestor = el.parentElement;
-    while (ancestor) 
-    {
-   //const _detachmentName = "{{DetachmentName}}";
-      keepSet2.add(ancestor);
-      ancestor = ancestor.parentElement;
-    }
-    }
-  });
-
-
-
-  document.body.querySelectorAll("#ArmyRules *").forEach(el => {
-    if ( ((!keepSet2.has(el)) /*|| (el.className == "Columns2" && (!el.textContent.includes("Beseech"))   )     */)) {
-      el.style.display = "none";
-    }
-  });
-
-  let keepSet3 = new Set();
-
-  document.querySelectorAll(".Columns2").forEach(el => {
-
-    _detachmentName = document.body.querySelector("#DetachmentName").textContent.toLowerCase();
-    // include the element and all its descendants
-
-    parentElement= el.parentElement.textContent.toLowerCase();
-
-
-
-    if (parentElement.includes(_detachmentName) && (!el.textContent.includes("If your Army Faction is")) && (!(el.parentElement.className == "BreakInsideAvoid")))
-    {
-    keepSet3.add(el);
-    el.querySelectorAll("*").forEach(child => keepSet3.add(child));
-
-    // also include all ancestors (to keep layout flow)
-    let ancestor = el.parentElement;
-    while (ancestor) 
-    {
-   //const _detachmentName = "{{DetachmentName}}";
-      keepSet3.add(ancestor);
-      ancestor = ancestor.parentElement;
-    }
-    }
-  });
-
-  document.body.querySelectorAll("#DetachmentRule *").forEach(el => {
-    if ( ((!keepSet3.has(el)))) {
-      el.style.display = "none";
-    }
-  });
-
-removeTextNodesOutsideDivs(document.body.querySelector("#Strategems").querySelector("#wrapper2").querySelector("#wrapper"));
-removeTextNodesOutsideDivs(document.body.querySelector("#Strategems").querySelector("#wrapper2"));
-removeTextNodesOutsideDivs(document.body.querySelector("#Strategems"));
-const mainContainer = document.getElementById('main');
-
-removeTextNodesOutsideDivs(document.getElementById('#Strategems').getElementById('#wrapper2').getElementById('#wrapper'));
+document.addEventListener("DOMContentLoaded", function () 
+{
+  console.log("START");
+  optimizeSelection();
+  console.log("STRATS DONE");
+  processBreakInsideAvoid();
+  console.log("BREAKINSIDE DONE");
+  optimizeSections();
+  console.log("ARMYRULES AND OTHERS DONE");
+  removeTextNodesOutsideDivs(document.body.querySelector("#Strategems"));
+  console.log("STOP");
 });
 
 

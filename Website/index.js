@@ -25,6 +25,8 @@ const hbs = handlebars.create({
   partialsDir: __dirname + '/views/partials',
 });
 
+app.use(express.static('public'));
+
 const fetch = global.fetch || require('node-fetch'); // Node 18+ has global fetch; otherwise use node-fetch
 const UNIT_FETCH_CONCURRENCY = 6; // tune: 6-12 typically good
 const CACHE_TTL_MS = 1000 * 60 * 60; // 1 hour TTL for fetched pages
