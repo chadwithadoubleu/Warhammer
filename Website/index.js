@@ -13,6 +13,7 @@ const session = require('express-session'); // To set the session object. To sto
 const bcrypt = require('bcryptjs'); //  To hash passwords
 const axios = require('axios'); // To make HTTP requests from our server. We'll learn more about it in Part C.
 const { response } = require('express');
+const fs = require('fs');
 
 // *****************************************************
 // <!-- Section 2 : Connect to DB -->
@@ -42,7 +43,8 @@ function cacheGet(key) {
 function cacheSet(key, value) { htmlCache.set(key, { ts: Date.now(), value }); }
 
 // simple slugify for wahapedia-style URLs (keeps common replacements from your original)
-function makeSlug(name, faction = "") {
+function makeSlug(name, faction = "") 
+{
   if (!name) return '';
   let s = name.trim();
   s = s.replace(/\s+/g, '-');           // spaces -> -
@@ -273,24 +275,9 @@ app.get('/Make-Peeps', (req, res) =>
     res.render('pages/register', {});
   });
 
-  app.get('/sample', (req, res) => 
-    {
-      var _units = [];
 
-      res.render('pages/login',{armyName: 'Jeff', units: _units, strats: ['<p>FFFFFFFFFFF<\p>']});
-    });
 
-app.get('/login', (req, res) => 
-  {
-    //res.render('pages/login',{});
-  });
-
-    // Register
-
-/////////////////////////////////////////////////////////////
-// Express route (fast)
-/////////////////////////////////////////////////////////////
-app.post('/Make-Peeps', async (req, res) => {
+  app.post('/Make-Peeps', async (req, res) => {
   try {
     const armyListText = req.body.army;
     if (!armyListText) return res.status(400).send('No army provided');
@@ -679,9 +666,6 @@ app.get('/logout', (req, res) =>
 
 app.get('/discover', (req, res) => 
   {
-    
-
-
     axios({
       url: `https://app.ticketmaster.com/discovery/v2/events.json`,
       method: 'GET',
