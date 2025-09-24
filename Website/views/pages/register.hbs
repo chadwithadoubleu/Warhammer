@@ -34,16 +34,32 @@
     <span><br></span>
     <span><br></span>
 
+    <span><br></span>
+    <span><br></span>
+    <span><br></span>
+    <h3>Full Army Lists:</h3>
     <form method="post" action="/Make-Peeps">
-      <textarea id="Chaos Space Marines" hidden name="army" style="width: 50%; height: 100%; min-height: 100%"></textarea> 
+      <textarea id="Chaos Space Marines" hidden name="army"></textarea> 
       <label for="submitButton">Chaos Space Marines</label>
+      <input type="submit" name="submitButton" value="Submit"/>
       <script>
         fetch('armyLists/Chaos Space Marines.txt').then(response => response.text())
         .then(data => { document.getElementById('Chaos Space Marines').textContent = data;})
         .catch(err => console.error(err));
       </script>
-      
     </form>  
+
+    <form method="post" action="/Make-Peeps">
+      <textarea id="World Eaters" hidden name="army"></textarea> 
+      <label for="submitButton">World Eaters</label>
+      <input type="submit" name="submitButton" value="Submit"/>
+      <script>
+        fetch('armyLists/World Eaters.txt').then(response => response.text())
+        .then(data => { document.getElementById('World Eaters').textContent = data;})
+        .catch(err => console.error(err));
+      </script>
+    </form>  
+    <span><br></span>
 
 
 
