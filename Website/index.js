@@ -365,7 +365,8 @@ app.post('/Make-Peeps', async (req, res) => {
       strats: _strats,
       armyRules: [armyPageText],
       detachmentRule: [armyPageText],
-      attackList: unitAttackList
+      attackList: unitAttackList,
+      armyList: armyListText
     });
 
   } catch (err) {
