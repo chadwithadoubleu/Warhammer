@@ -77,8 +77,13 @@ function makeSlug(name, faction = "")
   {
     s = s.replaceAll('Avatar-Of-Khaine',"Avatar-of-Khaine");
   }
+  else if (faction == "Chaos Space Marines")
+  {
+    s = s.replaceAll('Lord-Discordant-on-Helstalker', 'Lord-Discordant-On-Helstalker');
+  }
+  
 
-      s = s.replaceAll('world-eaters',"chaos-knights");
+  s = s.replaceAll('world-eaters',"chaos-knights");
 
   s = s.replaceAll('Avatar-Of-Khaine',"Avatar-of-Khaine");
       
