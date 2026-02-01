@@ -264,22 +264,28 @@ app.use(
 // TODO - Include your API routes here
 app.get('/', (req, res) => 
   {
-    res.redirect('/Make-Peeps');
+    res.redirect('/Home');
   });
 let htmlContent = "";
 
 
 
-app.get('/Make-Peeps', (req, res) => 
+app.get('/Home', (req, res) => 
   {
     res.render('pages/register', {});
   });
 
+app.post('/Make-Peeps', (req, res) => 
+  {
+    res.redirect('/Make-Peeps?army=' + encodeURIComponent(req.body.army));
+  });
 
-
-  app.post('/Make-Peeps', async (req, res) => {
+  app.get('/Make-Peeps', async (req, res) => {
   try {
-    const armyListText = req.body.army;
+    const armyListText = (req.query && req.query.army) || (req.params && req.params.army) || (req.body && req.body.army);
+
+    console.log('Resolved armyListText length:', armyListText ? armyListText.length : 0);
+
     if (!armyListText) return res.status(400).send('No army provided');
 
     const parsed = parseArmyText(armyListText);
@@ -299,9 +305,7 @@ app.get('/Make-Peeps', (req, res) =>
     const armyNameUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}`;
     const stratsUrl = 'https://wahapedia.ru/wh40k10ed/the-rules/core-rules/';
 
-    // Kick off all fetches in parallel:
-    // 1) Fetch unit pages with concurrency limit (caching inside fetchAllWithLimit)
-    // 2) Fetch strats and army page in parallel (they're only 2 requests)
+    
     const [unitArray, stratsText, armyPageText] = await Promise.all([
       fetchAllWithLimit(unitUrls, UNIT_FETCH_CONCURRENCY),
       (async () => {
@@ -323,44 +327,36 @@ app.get('/Make-Peeps', (req, res) =>
       })()
     ]);
 
+      _strats = [];
 
+      try 
+      {
+        let htmlContent = '';
+        let response = await fetch("https://wahapedia.ru/wh40k10ed/the-rules/core-rules/");
+        htmlContent = await response.text();
+        console.log("Fetched Strats");
+        
+        _strats.push(htmlContent);
+      } 
+      catch (error) 
+      {
+        console.error("Error fetching HTML for strats:", error);
+      }
 
-        _strats = [];
+      try 
+      {
+        let htmlContent = '';
+        let response = await fetch(armyNameUrl);
+        console.log(armyNameUrl);
+        htmlContent = await response.text();
+        console.log("Fetched Army Rules");
+        _strats.push(htmlContent);
+      } 
+      catch (error) 
+      {
+        console.error("Error fetching HTML for strats:", error);
+      }
 
-        try 
-        {
-          let htmlContent = '';
-          let response = await fetch("https://wahapedia.ru/wh40k10ed/the-rules/core-rules/");
-          htmlContent = await response.text();
-          console.log("Fetched Strats");
-          
-          _strats.push(htmlContent);
-        } 
-        catch (error) 
-        {
-          console.error("Error fetching HTML for strats:", error);
-        }
-
-        try 
-        {
-          let htmlContent = '';
-          let response = await fetch(armyNameUrl);
-          console.log(armyNameUrl);
-          htmlContent = await response.text();
-          console.log("Fetched Army Rules");
-          _strats.push(htmlContent);
-        } 
-        catch (error) 
-        {
-          console.error("Error fetching HTML for strats:", error);
-        }
-
-
-
-
-
-    // unitArray is aligned with unitUrls; you may want to post-process HTML here (extract only subparts)
-    // Render result
     // Use local variables, do NOT leak global state
     res.render('pages/login', {
       units: unitArray,
@@ -372,7 +368,7 @@ app.get('/Make-Peeps', (req, res) =>
       armyRules: [armyPageText],
       detachmentRule: [armyPageText],
       attackList: unitAttackList,
-      armyList: armyListText
+      armyList: armyListText,
     });
 
   } catch (err) {
@@ -381,6 +377,7 @@ app.get('/Make-Peeps', (req, res) =>
   }
 });
 
+/*
 app.get('/discover', (req, res) => 
   {
     axios({
@@ -405,9 +402,13 @@ app.get('/discover', (req, res) =>
     });
   });
 
-  app.get('/anotherRoute', (req, res) => {
-    //do something
+  app.get('/preset', async (req, res) => {
+  
   });
+  
+  app.get('/anotherRoute', async (req, res) => {
+ 
+  });*/
 
 // *****************************************************
 // <!-- Section 5 : Start Server-->
