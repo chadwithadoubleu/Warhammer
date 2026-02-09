@@ -47,14 +47,13 @@ function makeSlug(name, faction = "")
 {
   if (!name) return '';
   let s = name.trim();
-  s = s.replace(/\s+/g, '-');           // spaces -> -
-  s = s.replace(/%20/g, '-');           // handle already-encoded spaces
-  s = s.replace(/['",.:()]/g, '');      // remove punctuation that may break slugs
-  s = s.replace(/–|—/g, '-');           // dashes
-  s = s.replace(/â/g, '-');             // your original handling
+  s = s.replace(/\s+/g, '-');           
+  s = s.replace(/%20/g, '-');           
+  s = s.replace(/['",.:()]/g, '');   
+  s = s.replace(/–|—/g, '-');
+  s = s.replace(/â/g, '-');
   
   s = s.replaceAll('aeldar', 'aeldari');
-
   s = s.replaceAll(' ',"-");
   s = s.replaceAll('%20',"-");
   s = s.replaceAll('-in-',"-In-");
@@ -81,16 +80,10 @@ function makeSlug(name, faction = "")
   {
     s = s.replaceAll('Lord-Discordant-on-Helstalker', 'Lord-Discordant-On-Helstalker');
   }
-  
-
   s = s.replaceAll('world-eaters',"chaos-knights");
-
-  s = s.replaceAll('Avatar-Of-Khaine',"Avatar-of-Khaine");
+  console.log(s);
+  s = s.replaceAll('Emperors-Children',"emperor-s-children");
       
-
-
-
-  // fix aeldar -> aeldari at faction level instead of here if needed
   return s;
 }
 
@@ -143,7 +136,7 @@ function parseArmyText(armyText) {
   // normalize faction URL
   let factionUrl = makeSlug(faction).toLowerCase();
   factionUrl = factionUrl.replace(/aeldar/g, 'aeldari');
-
+  factionUrl = factionUrl.replace(/emporers-children/g, 'emperor-s-children');
   let detachment = lines[2] || '';
   if (detachment.includes('(')) detachment = detachment.substring(0, detachment.indexOf('(')).trim();
   ['Onslaught', 'Incursion', 'Strike Force'].forEach(tok => {
@@ -277,7 +270,7 @@ let htmlContent = "";
 
 app.get('/Home', (req, res) => 
   {
-    res.render('pages/register', {});
+    res.render('pages/home', {});
   });
 
 app.post('/Make-Peeps', (req, res) => 
@@ -363,7 +356,7 @@ app.post('/Make-Peeps', (req, res) =>
       }
 
     // Use local variables, do NOT leak global state
-    res.render('pages/login', {
+    res.render('pages/make_peeps', {
       units: unitArray,
       unitNames: unitNames,
       armyName,

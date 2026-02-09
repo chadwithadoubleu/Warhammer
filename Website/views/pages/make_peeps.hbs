@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="./resources/css/style.css">
+  </head>
+  <body>
+    <style> * { font-family: "Times New Roman", serif; } </style>
+    <div id="DetachmentName" hidden="true"><p>{{detachmentName}}</p></div><div id="AttackList" hidden="true"><p>{{attackList}}</p></div>
+    {{> message}}
+    <span></span>
+    <span>
+      <div class="h1 text-center position-relative py-2 day">
+        {{armyName}}
+      </div>
+      <div class="text-center position-relative py-2 day">
+        {{detachmentName}}, {{factionName}}
+      </div>
+    </span>
+    <div class="col">
+      <div class="container-md container-fluid py-4 h-100">
+          <div id="calendar" class="row h-100">
+            <div class="col-sm m-1 bg-white rounded px-1 px-md-2" id="sunday">
+              <div class="h3 text-center position-relative py-2 day">
+                Units:
+              </div>
+            </div>
+            <div class="accordion" id="unitAccordion">
+              {{#each units}}
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{@index}}" aria-expanded="false" aria-controls="collapse{{@index}}">
+                      <style>
+                        .accordion-header
+                        {
+                          font-family: "Andale Mono", monospace !important;
+                        }
+                      </style>
+                      {{lookup ../unitNames @index}}
+                    </button>
+                  </h2>
+                  <div id="collapse{{@index}}" class="accordion-collapse collapse" data-bs-parent="#unitAccordion" style="">
+                    <div class="accordion-body">
+                      <style>
+                        body{background-color: #202020;}
+                        #unitAccordion div{color: white;font-size: 16px;}
+                        #unitAccordion .dsCharValue{color:#202020 !important;font-size: 128 !important;}
+                        #unitAccordion .dsCharInvulValue{color:#202020 !important;font-size: 128 !important;}
+                        #unitAccordion .dsOuterFrame {display: block !important;}
+                        #unitAccordion .noprint{display:none;}
+                        #unitAccordion .page_header2{display:none;}
+                        #unitAccordion .dsAbility_noLine{display:none;}
+                        #unitAccordion .s10EnhWrap{display:none;}
+                        #unitAccordion .tooltipArmyList{display:none;}
+                        #unitAccordion .ds2col:nth-of-type(3) {display:none;}
+                        #unitAccordion .ds2col:nth-of-type(4) {display:none;}
+                        #unitAccordion .ds2col:nth-of-type(5) {display:none;}
+                      </style>
+                      
+                      <div class="unit-placeholder" data-index="{{@index}}">
+                        <div class="unit-loading text-muted" hidden>Unit details deferred — opening will load content.</div>
+                      </div>
+                      <script type="text/template" class="unit-template" data-index="{{@index}}">
+                        {{{this}}}
+                      </script>
+                    </div>
+                  </div>
+                </div>
+              {{/each}}
+            </div>
+            <div class="col-sm m-1 bg-white rounded px-1 px-md-2" id="saturday">
+              <div class="h3 text-center position-relative py-2 day">
+                  Stratagems:
+              </div>
+                <div class="accordion" id="stratAccordion">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStrat" aria-expanded="false" aria-controls="collapseStrat">
+                          Strategems
+                      </button>
+                    </h2>
+                    <div id="collapseStrat" class="accordion-collapse collapse" data-bs-parent="#stratAccordion" style="">
+                      {{#each strats}}
+                        <div id="Strategems">
+                          <style>
+                              .ShowFluff{display: none;} #Strategems{font-size: 16px;} .str10CP{font-size: 16px !important;}
+                              #Strategems .Columns2
+                              {
+                                font-size: 18px !important;
+                              }     
+                              #Strategems 
+                              {
+                                font-size: 0px;
+                              }     
+                              #Strategems text
+                              {
+                                font-size: 0px;
+                              }         
+                              text
+                              {
+                                display:none !important;
+                              }       
+                              .text
+                              {
+                                display:none !important;
+                              }
+                            </style>
+                            {{{this}}}
+                          </div>
+                      {{/each}}
+                    </div>
+                  </div>
+                </div>
+                        
+                <div class="h3 text-center position-relative py-2 day">
+                    Army Rule:
+                </div>
+                <div class="accordion" id="armyRulesAccordion">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArmyRules" aria-expanded="false" aria-controls="collapseArmyRules">
+                        Army Rules
+                      </button>
+                    </h2>
+                    <div id="collapseArmyRules" class="accordion-collapse collapse" data-bs-parent="#armyRulesAccordion" style="">
+                      <div id="ArmyRules">
+                        <div class="army-placeholder">
+                          <div class="unit-loading text-muted">Army rules deferred — opening will load content.</div>
+                        </div>
+                        <script type="text/template" class="army-template">
+                          <style>
+                            #ArmyRules { color:white; }
+                            #text { display:none !important; }
+                            .sCrusadeRules { display:none !important; }
+                          </style>
+                          {{{armyRules}}}
+                        </script>
+                      </div>     
+                    </div>
+                  </div>
+                </div> 
+                <div class="h3 text-center position-relative py-2 day">
+                    Detachment Rule:
+                </div>
+                <div class="noprint">
+                  <div id="btnBackToTop" style="display: block;" onclick="scrollToTop()"></div>
+                </div>
+                <script>
+                  function scrollToTop() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                </script>
+                  <div class="accordion" id="detachmentAccordion">
+                    <div class="accordion-item">
+                      <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDetachment" aria-expanded="false" aria-controls="collapseDetachment">
+                          Detachment Rule
+                        </button>
+                      </h2>
+                      <div id="collapseDetachment" class="accordion-collapse collapse" data-bs-parent="#detachmentAccordion" style="">
+                        <div id="DetachmentRule">
+                          <div class="detachment-placeholder">
+                            <div class="unit-loading text-muted">Detachment rule deferred — opening will load content.</div>
+                          </div>
+                          <script type="text/template" class="detachment-template">
+                            <style>
+                              #DetachmentRule { color:white; }
+                            </style>
+                            {{{detachmentRule}}}
+                          </script>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="h3 text-center position-relative py-2 day">
+                      Army List:
+                  </div>
+                  <div class="noprint">
+                    <div id="btnBackToTop" style="display: block;" onclick="scrollToTop()"></div>
+                  </div>
+                  <div class="accordion" id="armyListAccordion">
+                    <div class="accordion-item">
+                      <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArmyList" aria-expanded="false" aria-controls="collapseArmyList">
+                          Army List
+                        </button>
+                      </h2>
+                      <div id="collapseArmyList" class="accordion-collapse collapse" data-bs-parent="#armyListAccordion" style="">
+                        <div style="white-space: pre-wrap;" id="ArmyList">{{armyList}}</div>  
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>        
+      </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="./resources/js/script.js"></script>
+    <script>
+      async function optimizeSelection() {
+      const detachmentName = document.body.querySelector("#DetachmentName")?.textContent.toLowerCase() || "";
+      const keepSet = new Set();
+      
+      const str10Wraps = document.querySelectorAll(".str10Wrap");
+      
+      // Process elements in parallel
+      await Promise.all(Array.from(str10Wraps).map(async el => {
+          // Add element and descendants
+          keepSet.add(el);
+          const descendants = el.querySelectorAll("*");
+          descendants.forEach(child => keepSet.add(child));
+          
+          // Add qualifying ancestors
+          let ancestor = el.parentElement;
+          while (ancestor) {
+              const txt = ancestor.textContent.toLowerCase();
+              if (txt.includes("core") || txt.includes(detachmentName)) {
+                  keepSet.add(ancestor);
+              }
+              ancestor = ancestor.parentElement;
+          }
+      }));
+      
+        // Apply hiding in single operation
+        const strategemElements = document.querySelectorAll("#Strategems *");
+        strategemElements.forEach(el => {
+          if (!keepSet.has(el)) {
+            el.style.display = "none";
+          }
+        });
+      }
+
+      // Main thread code
+      const keepSet2 = new Set();
+
+      async function processBreakInsideAvoid() {
+          const elements = Array.from(document.querySelectorAll(".BreakInsideAvoid"));
+          const filteredElements = elements.filter(el => 
+              el.textContent.includes("If your Army Faction is")
+          );
+
+          // Process in chunks for better performance
+          const chunkSize = 10;
+          for (let i = 0; i < filteredElements.length; i += chunkSize) {
+              const chunk = filteredElements.slice(i, i + chunkSize);
+              
+              // Process chunk synchronously (or use Promise.all for parallel processing)
+              chunk.forEach(el => processElement(el));
+              
+              // Yield to main thread to avoid blocking
+              if (i % chunkSize === 0) {
+                  await new Promise(resolve => setTimeout(resolve, 0));
+              }
+          }
+      }
+
+      function processElement(el) {
+          keepSet2.add(el);
+          
+          // Add descendants
+          let child = el.firstElementChild;
+          while (child) {
+              keepSet2.add(child);
+              const descendants = child.querySelectorAll('*');
+              descendants.forEach(desc => keepSet2.add(desc));
+              child = child.nextElementSibling;
+          }
+          
+          // Add ancestors
+          let ancestor = el.parentElement;
+          while (ancestor) {
+              keepSet2.add(ancestor);
+              ancestor = ancestor.parentElement;
+          }
+      }
+
+
+      // Single function to optimize all three parts
+      function optimizeSections() {
+          const detachmentName = document.body.querySelector("#DetachmentName")?.textContent.toLowerCase() || "";
+          
+          // Part 1: Hide ArmyRules elements - keep only Columns2 with "If your Army Faction is"
+          const armyRulesKeepSet = buildArmyRulesKeepSet();
+          hideNonKeepElements("#ArmyRules", armyRulesKeepSet);
+          
+          // Part 2: Build keepSet3
+          const keepSet3 = buildKeepSet3(detachmentName);
+          
+          // Part 3: Hide DetachmentRule elements
+          hideNonKeepElements("#DetachmentRule", keepSet3);
+      }
+
+      function buildArmyRulesKeepSet() {
+          const armyRulesKeepSet = new Set();
+          const columns2Elements = document.querySelectorAll("#ArmyRules .Columns2");
+          
+          columns2Elements.forEach(el => {
+              if (el.textContent.includes("If your Army Faction is")) {
+                  // Add element and descendants
+                  armyRulesKeepSet.add(el);
+                  const descendants = el.querySelectorAll("*");
+                  descendants.forEach(descendant => armyRulesKeepSet.add(descendant));
+                  
+                  // Add ancestors
+                  let ancestor = el.parentElement;
+                  while (ancestor && ancestor.id !== "ArmyRules") {
+                      armyRulesKeepSet.add(ancestor);
+                      ancestor = ancestor.parentElement;
+                  }
+              }
+          });
+          
+          return armyRulesKeepSet;
+      }
+
+      function hideNonKeepElements(selector, keepSet) {
+          const container = document.querySelector(selector);
+          if (!container) return;
+          
+          // Use CSS class for batch hiding
+          const styleId = `hide-${selector.replace('#', '')}`;
+          let style = document.getElementById(styleId);
+          if (!style) {
+              style = document.createElement('style');
+              style.id = styleId;
+              document.head.appendChild(style);
+          }
+          
+          // Mark elements to keep
+          keepSet.forEach(el => {
+              if (container.contains(el)) {
+                  el.setAttribute('data-keep', 'true');
+              }
+          });
+          
+          // Apply hiding via CSS
+          style.textContent = `${selector} *:not([data-keep="true"]) { display: none !important; }`;
+      }
+
+      function buildKeepSet3(detachmentName) {
+          const keepSet3 = new Set();
+          const columns2Elements = document.querySelectorAll(".Columns2");
+          
+          columns2Elements.forEach(el => {
+              const parent = el.parentElement;
+              if (!parent) return;
+              
+              const parentText = parent.textContent.toLowerCase();
+              if (parentText.includes(detachmentName) && 
+                  !el.textContent.includes("If your Army Faction is") && 
+                  parent.className !== "BreakInsideAvoid") {
+                  
+                  // Add element and descendants
+                  keepSet3.add(el);
+                  const descendants = el.querySelectorAll("*");
+                  descendants.forEach(descendant => keepSet3.add(descendant));
+                  
+                  // Add ancestors
+                  let ancestor = parent;
+                  while (ancestor) {
+                      keepSet3.add(ancestor);
+                      ancestor = ancestor.parentElement;
+                  }
+              }
+          });
+          
+          return keepSet3;
+      }
+
+
+
+
+
+      document.addEventListener("DOMContentLoaded", function () 
+      {
+        console.log("START");
+        // Generic lazy-load injector for any inert <script type="text/template"> inside a collapsed panel
+        (function registerLazyLoader(){
+          document.addEventListener('show.bs.collapse', function (ev) {
+            const collapseEl = ev.target;
+            if (!collapseEl) return;
+
+            // find all template scripts inside this collapse panel
+            const templates = collapseEl.querySelectorAll('script[type="text/template"]');
+            if (!templates || templates.length === 0) return;
+
+            templates.forEach(tmpl => {
+              if (tmpl.dataset.loaded) return;
+              const html = tmpl.textContent || tmpl.innerText || '';
+              if (!html.trim()) { tmpl.dataset.loaded = 'true'; tmpl.remove(); return; }
+              try {
+                const range = document.createRange();
+                const fragment = range.createContextualFragment(html);
+                tmpl.parentNode.insertBefore(fragment, tmpl);
+              } catch (err) {
+                // Fallback: set innerHTML on placeholder if contextualFragment fails
+                const placeholder = tmpl.parentNode.querySelector('.unit-placeholder, .strat-placeholder, .army-placeholder, .detachment-placeholder');
+                if (placeholder) placeholder.innerHTML = html;
+              }
+              tmpl.dataset.loaded = 'true';
+              tmpl.remove();
+            });
+          });
+        })();
+        optimizeSelection();
+        console.log("STRATS DONE");
+        processBreakInsideAvoid();
+        console.log("BREAKINSIDE DONE");
+        optimizeSections();
+        console.log("ARMYRULES AND OTHERS DONE");
+        removeTextNodesOutsideDivs(document.body.querySelector("#Strategems"));
+        console.log("STOP");
+      });
+
+
+      function removeTextNodesOutsideDivs(node = document.body) {
+        const childNodes = Array.from(node.childNodes);
+
+        for (const child of childNodes) {
+          if (child.nodeType === Node.TEXT_NODE) {
+            const isEmpty = child.textContent.trim().length === 0;
+
+            if (!isEmpty && node.nodeName !== 'DIV') {
+              // Log what's being removed for debugging
+              console.log("Removing text:", child.textContent.trim());
+              child.remove();
+            }
+
+          } else if (child.nodeType === Node.ELEMENT_NODE) {
+            // Only recurse if it's not a div
+            if (child.nodeName !== 'DIV') {
+              removeTextNodesOutsideDivs(child);
+            }
+          }
+        }
+      }
+
+
+      function removeTextOutsideTextDivs(container) {
+        const walker = document.createTreeWalker(
+          container,
+          NodeFilter.SHOW_TEXT,
+          {
+            acceptNode(node) {
+              if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+
+              // Traverse upward to see if this node is within a '.text' element
+              let current = node.parentNode;
+              while (current && current !== container) {
+                if (current.classList && current.classList.contains('text')) {
+                  return NodeFilter.FILTER_REJECT;
+                }
+                current = current.parentNode;
+              }
+
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          },
+          false
+        );
+
+        const nodesToRemove = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          nodesToRemove.push(node);
+        }
+
+        for (const n of nodesToRemove) {
+          n.nodeValue = '';
+        }
+      }
+
+
+    </script>
+  </body>
+</html>
