@@ -36,6 +36,7 @@
                         .accordion-header
                         {
                           font-family: "Andale Mono", monospace !important;
+                          color: white;
                         }
                       </style>
                       {{lookup ../unitNames @index}}
@@ -45,7 +46,7 @@
                     <div class="accordion-body">
                       <style>
                         body{background-color: #202020;}
-                        #unitAccordion div{color: white;font-size: 16px;}
+                        #unitAccordion div{font-size: 16px; color: white !important;}
                         #unitAccordion .dsCharValue{color:#202020 !important;font-size: 128 !important;}
                         #unitAccordion .dsCharInvulValue{color:#202020 !important;font-size: 128 !important;}
                         #unitAccordion .dsOuterFrame {display: block !important;}
@@ -85,14 +86,11 @@
                       {{#each strats}}
                         <div id="Strategems">
                           <style>
-                              .ShowFluff{display: none;} #Strategems{font-size: 16px;} .str10CP{font-size: 16px !important;}
-                              #Strategems .Columns2
-                              {
-                                font-size: 18px !important;
-                              }     
+                              .ShowFluff{display: none;}
                               #Strategems 
                               {
                                 font-size: 0px;
+                                color: transparent;
                               }     
                               #Strategems text
                               {
@@ -118,7 +116,7 @@
                     Army Rule:
                 </div>
                 <div class="accordion" id="armyRulesAccordion">
-                  <div class="accordion-item">
+                  <div class="accordion-item" style="color: white !important;">
                     <h2 class="accordion-header">
                       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArmyRules" aria-expanded="false" aria-controls="collapseArmyRules">
                         Army Rules
@@ -131,7 +129,11 @@
                         </div>
                         <script type="text/template" class="army-template">
                           <style>
-                            #ArmyRules { color:white; }
+                            /* Force white for all elements inside ArmyRules to override inline or nested rules */
+                            #ArmyRules, #ArmyRules * { color: white !important; }
+                            .Columns2 { color: white !important; }
+                            #ArmyRules div { color: white !important; }
+                            .accordion-item{color: white !important;}
                             #text { display:none !important; }
                             .sCrusadeRules { display:none !important; }
                           </style>
@@ -153,7 +155,7 @@
                   }
                 </script>
                   <div class="accordion" id="detachmentAccordion">
-                    <div class="accordion-item">
+                    <div class="accordion-item" style="color: white !important;">
                       <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDetachment" aria-expanded="false" aria-controls="collapseDetachment">
                           Detachment Rule
@@ -166,7 +168,11 @@
                           </div>
                           <script type="text/template" class="detachment-template">
                             <style>
-                              #DetachmentRule { color:white; }
+                              /* Force white for all elements inside DetachmentRule to override inline or nested rules */
+                              #DetachmentRule, #DetachmentRule * { color: white !important; }
+                              #DetachmentRule div { color: white !important; }
+                              .Columns2 { color: white !important; }
+                              .accordion-item{color: white !important;}
                             </style>
                             {{{detachmentRule}}}
                           </script>
@@ -188,7 +194,7 @@
                         </button>
                       </h2>
                       <div id="collapseArmyList" class="accordion-collapse collapse" data-bs-parent="#armyListAccordion" style="">
-                        <div style="white-space: pre-wrap;" id="ArmyList">{{armyList}}</div>  
+                        <div style="white-space: pre-wrap; color: black !important; background-color: white;" id="ArmyList">{{armyList}}</div>  
                     </div>
                   </div>
               </div>
@@ -370,10 +376,6 @@
           return keepSet3;
       }
 
-
-
-
-
       document.addEventListener("DOMContentLoaded", function () 
       {
         console.log("START");
@@ -412,29 +414,47 @@
         optimizeSections();
         console.log("ARMYRULES AND OTHERS DONE");
         removeTextNodesOutsideDivs(document.body.querySelector("#Strategems"));
+        removeTextNodesOutsideDivs(document.body.querySelector("#ArmyRules"));
+        removeTextNodesOutsideDivs(document.body.querySelector("#DetachmentRule"));
         console.log("STOP");
       });
 
 
       function removeTextNodesOutsideDivs(node = document.body) {
-        const childNodes = Array.from(node.childNodes);
+        if (!node) return;
+        
+        const walker = document.createTreeWalker(
+          node,
+          NodeFilter.SHOW_TEXT,
+          null,
+          false
+        );
 
-        for (const child of childNodes) {
-          if (child.nodeType === Node.TEXT_NODE) {
-            const isEmpty = child.textContent.trim().length === 0;
-
-            if (!isEmpty && node.nodeName !== 'DIV') {
-              // Log what's being removed for debugging
-              console.log("Removing text:", child.textContent.trim());
-              child.remove();
+        const nodesToRemove = [];
+        let textNode;
+        while (textNode = walker.nextNode()) {
+          if (textNode.textContent.trim().length > 0) {
+            // Check if this text node is inside a DIV
+            let parent = textNode.parentElement;
+            let isInsideDiv = false;
+            while (parent) {
+              if (parent.nodeName === 'DIV') {
+                isInsideDiv = true;
+                break;
+              }
+              parent = parent.parentElement;
             }
-
-          } else if (child.nodeType === Node.ELEMENT_NODE) {
-            // Only recurse if it's not a div
-            if (child.nodeName !== 'DIV') {
-              removeTextNodesOutsideDivs(child);
+            
+            // If not inside a div, mark for removal
+            if (!isInsideDiv) {
+              nodesToRemove.push(textNode);
             }
           }
+        }
+
+        // Remove all marked nodes
+        for (const n of nodesToRemove) {
+          n.remove();
         }
       }
 
@@ -473,7 +493,7 @@
         }
       }
 
-
+      });
     </script>
   </body>
 </html>
