@@ -524,41 +524,15 @@ app.post('/Make-Peeps', (req, res) =>
       })()
     ]);
 
-      _strats = [];
-
-      try 
-      {
-        let htmlContent = '';
-        let response = await fetch("https://wahapedia.ru/wh40k10ed/the-rules/core-rules/");
-        htmlContent = await response.text();
-        console.log("Fetched Strats");
-        
-        _strats.push(htmlContent);
-      } 
-      catch (error) 
-      {
-        console.error("Error fetching HTML for strats:", error);
-      }
-
-      try 
-      {
-        let htmlContent = '';
-        let response = await fetch(armyNameUrl);
-        console.log(armyNameUrl);
-        htmlContent = await response.text();
-        console.log("Fetched Army Rules");
-        _strats.push(htmlContent);
-      } 
-      catch (error) 
-      {
-        console.error("Error fetching HTML for strats:", error);
-      }
+    // Use the already-fetched data instead of fetching again
+    const strats = stratsText ? [stratsText] : [];
+    if (armyPageText) strats.push(armyPageText);
 
     // Format unit HTML on server-side
     const formattedUnits = unitArray.map(html => html ? removeTextInWrapperDiv(formatUnitHtml(html)) : html);
     
     // Format strategems, army rules, and detachment rules
-    const formattedStrats = _strats.map(html => html ? removeTextInWrapperDiv(formatStrategems(html, detachment)) : html);
+    const formattedStrats = strats.map(html => html ? removeTextInWrapperDiv(formatStrategems(html, detachment)) : html);
     const formattedArmyRules = [armyPageText ? removeTextInWrapperDiv(formatArmyRules(armyPageText)) : armyPageText];
     const formattedDetachmentRules = [armyPageText ? removeTextInWrapperDiv(formatDetachmentRules(armyPageText, detachment)) : armyPageText];
 
