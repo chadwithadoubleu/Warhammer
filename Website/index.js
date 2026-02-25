@@ -14,7 +14,6 @@ const bcrypt = require('bcryptjs'); //  To hash passwords
 const axios = require('axios'); // To make HTTP requests from our server. We'll learn more about it in Part C.
 const { response } = require('express');
 const fs = require('fs');
-const { JSDOM } = require('jsdom');
 
 // *****************************************************
 // <!-- Section 2 : Connect to DB -->
@@ -48,13 +47,14 @@ function makeSlug(name, faction = "")
 {
   if (!name) return '';
   let s = name.trim();
-  s = s.replace(/\s+/g, '-');           
-  s = s.replace(/%20/g, '-');           
-  s = s.replace(/['",.:()]/g, '');   
-  s = s.replace(/–|—/g, '-');
-  s = s.replace(/â/g, '-');
+  s = s.replace(/\s+/g, '-');           // spaces -> -
+  s = s.replace(/%20/g, '-');           // handle already-encoded spaces
+  s = s.replace(/['",.:()]/g, '');      // remove punctuation that may break slugs
+  s = s.replace(/–|—/g, '-');           // dashes
+  s = s.replace(/â/g, '-');             // your original handling
   
   s = s.replaceAll('aeldar', 'aeldari');
+
   s = s.replaceAll(' ',"-");
   s = s.replaceAll('%20',"-");
   s = s.replaceAll('-in-',"-In-");
@@ -81,209 +81,17 @@ function makeSlug(name, faction = "")
   {
     s = s.replaceAll('Lord-Discordant-on-Helstalker', 'Lord-Discordant-On-Helstalker');
   }
+  
+
   s = s.replaceAll('world-eaters',"chaos-knights");
-  console.log(s);
-  s = s.replaceAll('Emperors-Children',"emperor-s-children");
+
+  s = s.replaceAll('Avatar-Of-Khaine',"Avatar-of-Khaine");
       
+
+
+
+  // fix aeldar -> aeldari at faction level instead of here if needed
   return s;
-}
-
-// Format unit HTML by applying styles and hiding unnecessary elements
-function formatUnitHtml(html) {
-  if (!html) return html;
-  try {
-    const dom = new JSDOM(html);
-    const { document } = dom.window;
-    
-    // Apply the same style hiding that was done client-side
-    const style = document.createElement('style');
-    style.textContent = `
-      body{background-color: #202020;color: white !important;}
-      div{font-size: 14px;}
-      .dsCharValue{color:#202020 !important;font-size: 128 !important;}
-      .dsCharInvulValue{color:#202020 !important;font-size: 128 !important;}
-      .dsOuterFrame {display: block !important;}
-      .noprint{display:none;}
-      .page_header2{display:none;}
-      .dsAbility_noLine{display:none;}
-      .s10EnhWrap{display:none;}
-      .tooltipArmyList{display:none;}
-      .ds2col:nth-of-type(3) {display:none;}
-      .ds2col:nth-of-type(4) {display:none;}
-      .ds2col:nth-of-type(5) {display:none;}
-    `;
-    document.head.appendChild(style);
-    return dom.serialize();
-  } catch (err) {
-    console.error('Error formatting unit HTML:', err);
-    return html;
-  }
-}
-
-// Format strategems HTML - keep only Core and matching detachment
-function formatStrategems(html, detachmentName) {
-  if (!html) return html;
-  try {
-    const dom = new JSDOM(html);
-    const { document } = dom.window;
-    const detachmentLower = (detachmentName || '').toLowerCase();
-    
-    const keepSet = new Set();
-    const str10Wraps = document.querySelectorAll('.str10Wrap');
-    
-    str10Wraps.forEach(el => {
-      keepSet.add(el);
-      el.querySelectorAll('*').forEach(child => keepSet.add(child));
-      
-      let ancestor = el.parentElement;
-      while (ancestor) {
-        const txt = ancestor.textContent.toLowerCase();
-        if (txt.includes('core') || txt.includes(detachmentLower)) {
-          keepSet.add(ancestor);
-        }
-        ancestor = ancestor.parentElement;
-      }
-    });
-    
-    // Hide non-kept elements
-    document.querySelectorAll('*').forEach(el => {
-      if (!keepSet.has(el)) {
-        el.style.display = 'none';
-      }
-    });
-    
-    return dom.serialize();
-  } catch (err) {
-    console.error('Error formatting strategems:', err);
-    return html;
-  }
-}
-
-// Format army rules HTML - keep only faction-specific rules
-function formatArmyRules(html) {
-  if (!html) return html;
-  try {
-    const dom = new JSDOM(html);
-    const { document } = dom.window;
-    
-    const keepSet = new Set();
-    const columns2Elements = document.querySelectorAll('.Columns2');
-    
-    columns2Elements.forEach(el => {
-      if (el.textContent.includes('If your Army Faction is')) {
-        keepSet.add(el);
-        el.querySelectorAll('*').forEach(descendant => keepSet.add(descendant));
-        
-        let ancestor = el.parentElement;
-        while (ancestor) {
-          keepSet.add(ancestor);
-          ancestor = ancestor.parentElement;
-        }
-      }
-    });
-    
-    // Hide non-kept elements
-    document.querySelectorAll('*').forEach(el => {
-      if (!keepSet.has(el)) {
-        el.style.display = 'none';
-      }
-    });
-    
-    return dom.serialize();
-  } catch (err) {
-    console.error('Error formatting army rules:', err);
-    return html;
-  }
-}
-
-// Format detachment rules - keep only matching detachment
-function formatDetachmentRules(html, detachmentName) {
-  if (!html) return html;
-  try {
-    const dom = new JSDOM(html);
-    const { document } = dom.window;
-    const detachmentLower = (detachmentName || '').toLowerCase();
-    
-    const keepSet = new Set();
-    const columns2Elements = document.querySelectorAll('.Columns2');
-    
-    columns2Elements.forEach(el => {
-      const parent = el.parentElement;
-      if (!parent) return;
-      
-      const parentText = parent.textContent.toLowerCase();
-      if (parentText.includes(detachmentLower) && 
-          !el.textContent.includes('If your Army Faction is') &&
-          parent.className !== 'BreakInsideAvoid') {
-        
-        keepSet.add(el);
-        el.querySelectorAll('*').forEach(descendant => keepSet.add(descendant));
-        
-        let ancestor = parent;
-        while (ancestor) {
-          keepSet.add(ancestor);
-          ancestor = ancestor.parentElement;
-        }
-      }
-    });
-    
-    // Hide non-kept elements
-    document.querySelectorAll('*').forEach(el => {
-      if (!keepSet.has(el)) {
-        el.style.display = 'none';
-      }
-    });
-    
-    return dom.serialize();
-  } catch (err) {
-    console.error('Error formatting detachment rules:', err);
-    return html;
-  }
-}
-
-// Remove text nodes that are direct children of wrapper div, but keep text in nested child divs
-// Also remove any nodes with "sCrusadeRules" in the class name
-function removeTextInWrapperDiv(html) {
-  if (!html) return html;
-  try {
-    const dom = new JSDOM(html);
-    const { document } = dom.window;
-    
-    // Look for wrapper div (by class, id, or name attribute)
-    const wrapperDiv = document.querySelector('div.wrapper') || 
-                       document.querySelector('#wrapper') || 
-                       document.querySelector('div[name="wrapper"]');
-    
-    if (wrapperDiv) {
-      // Get all direct child nodes of the wrapper div
-      const nodesToRemove = [];
-      for (let node of wrapperDiv.childNodes) {
-        // Only process text nodes
-        if (node.nodeType === 3) { // Node.TEXT_NODE
-          // Only remove if it has meaningful content (not just whitespace)
-          if (node.textContent.trim().length > 0) {
-            nodesToRemove.push(node);
-          }
-        }
-      }
-      
-      // Remove the text nodes
-      nodesToRemove.forEach(node => node.remove());
-    }
-    
-    // Find and remove all nodes with "sCrusadeRules" in their class name
-    const allElements = document.querySelectorAll('[class*="sCrusadeRules"]');
-    allElements.forEach(el => {
-      if (el.parentNode) {
-        el.remove();
-      }
-    });
-    
-    return dom.serialize();
-  } catch (err) {
-    console.error('Error removing text in wrapper div:', err);
-    return html;
-  }
 }
 
 // concurrency-limited fetcher: returns array of results matching input urls order
@@ -335,7 +143,7 @@ function parseArmyText(armyText) {
   // normalize faction URL
   let factionUrl = makeSlug(faction).toLowerCase();
   factionUrl = factionUrl.replace(/aeldar/g, 'aeldari');
-  factionUrl = factionUrl.replace(/emporers-children/g, 'emperor-s-children');
+
   let detachment = lines[2] || '';
   if (detachment.includes('(')) detachment = detachment.substring(0, detachment.indexOf('(')).trim();
   ['Onslaught', 'Incursion', 'Strike Force'].forEach(tok => {
@@ -469,7 +277,7 @@ let htmlContent = "";
 
 app.get('/Home', (req, res) => 
   {
-    res.render('pages/home', {});
+    res.render('pages/register', {});
   });
 
 app.post('/Make-Peeps', (req, res) => 
@@ -524,28 +332,46 @@ app.post('/Make-Peeps', (req, res) =>
       })()
     ]);
 
-    // Use the already-fetched data instead of fetching again
-    const strats = stratsText ? [stratsText] : [];
-    if (armyPageText) strats.push(armyPageText);
+      _strats = [];
 
-    // Format unit HTML on server-side
-    const formattedUnits = unitArray.map(html => html ? removeTextInWrapperDiv(formatUnitHtml(html)) : html);
-    
-    // Format strategems, army rules, and detachment rules
-    const formattedStrats = strats.map(html => html ? removeTextInWrapperDiv(formatStrategems(html, detachment)) : html);
-    const formattedArmyRules = [armyPageText ? removeTextInWrapperDiv(formatArmyRules(armyPageText)) : armyPageText];
-    const formattedDetachmentRules = [armyPageText ? removeTextInWrapperDiv(formatDetachmentRules(armyPageText, detachment)) : armyPageText];
+      try 
+      {
+        let htmlContent = '';
+        let response = await fetch("https://wahapedia.ru/wh40k10ed/the-rules/core-rules/");
+        htmlContent = await response.text();
+        console.log("Fetched Strats");
+        
+        _strats.push(htmlContent);
+      } 
+      catch (error) 
+      {
+        console.error("Error fetching HTML for strats:", error);
+      }
+
+      try 
+      {
+        let htmlContent = '';
+        let response = await fetch(armyNameUrl);
+        console.log(armyNameUrl);
+        htmlContent = await response.text();
+        console.log("Fetched Army Rules");
+        _strats.push(htmlContent);
+      } 
+      catch (error) 
+      {
+        console.error("Error fetching HTML for strats:", error);
+      }
 
     // Use local variables, do NOT leak global state
-    res.render('pages/make_peeps', {
-      units: formattedUnits,
+    res.render('pages/login', {
+      units: unitArray,
       unitNames: unitNames,
       armyName,
       factionName: faction,
       detachmentName: detachment,
-      strats: formattedStrats,
-      armyRules: formattedArmyRules,
-      detachmentRule: formattedDetachmentRules,
+      strats: _strats,
+      armyRules: [armyPageText],
+      detachmentRule: [armyPageText],
       attackList: unitAttackList,
       armyList: armyListText,
     });
