@@ -68,7 +68,7 @@ function makeSlug(name, faction = "")
     s = s.replaceAll('Daemon-Prince-Of-Khorne',"Daemon-Prince-of-Khorne");
     s = s.replaceAll('With-Wings',"with-Wings");
     s = s.replaceAll('Khorne-Lord-Of-Skulls',"Khorne-Lord-of-Skulls");
-    if (s.includes("Knight"))
+    if (s.includes("Knight") || s.includes("War Dog"))
     {
       s = s.replaceAll('world-eaters',"chaos-knights");
     }
@@ -80,6 +80,17 @@ function makeSlug(name, faction = "")
   else if (faction == "Chaos Space Marines")
   {
     s = s.replaceAll('Lord-Discordant-on-Helstalker', 'Lord-Discordant-On-Helstalker');
+    if (s.includes("Knight") || s.includes("War Dog"))
+    {
+      s = s.replaceAll('chaos-space-marines',"chaos-knights");
+    }
+  }
+  else if (faction == "Thousand Sons")
+  {
+    if (s.includes("Knight") || s.includes("War Dog"))
+    {
+      s = s.replaceAll('thousand-sons',"chaos-knights");
+    }
   }
   
 
@@ -363,7 +374,7 @@ app.post('/Make-Peeps', (req, res) =>
       }
 
     // Use local variables, do NOT leak global state
-    res.render('pages/login', {
+    res.render('pages/make_peeps', {
       units: unitArray,
       unitNames: unitNames,
       armyName,
