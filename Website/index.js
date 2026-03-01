@@ -52,6 +52,7 @@ function makeSlug(name, faction = "")
   s = s.replace(/['",.:()]/g, '');      // remove punctuation that may break slugs
   s = s.replace(/–|—/g, '-');           // dashes
   s = s.replace(/â/g, '-');             // your original handling
+  s = s.replace(/’/g, '-');            // apostrophes to dashes
   
   s = s.replaceAll('aeldar', 'aeldari');
 
@@ -80,17 +81,24 @@ function makeSlug(name, faction = "")
   else if (faction == "Chaos Space Marines")
   {
     s = s.replaceAll('Lord-Discordant-on-Helstalker', 'Lord-Discordant-On-Helstalker');
-    if (s.includes("Knight") || s.includes("War Dog"))
-    {
-      s = s.replaceAll('chaos-space-marines',"chaos-knights");
-    }
+    s = s.replaceAll('Chaos-Lord-With-Jump-Pack', 'Chaos-Lord-with-Jump-Pack');
   }
   else if (faction == "Thousand Sons")
   {
-    if (s.includes("Knight") || s.includes("War Dog"))
-    {
-      s = s.replaceAll('thousand-sons',"chaos-knights");
-    }
+    s = s.replaceAll('Exalted-Sorcerer-on-Disc-Of-Tzeentch', 'Exalted-Sorcerer-on-Disc-of-Tzeentch');
+    s = s.replaceAll('Exalted-Sorcerer-on-Disc-Of-Tzeentch', 'Exalted-Sorcerer-on-Disc-of-Tzeentch');
+    s = s.replaceAll('Daemon-Prince-Of-Tzeentch', 'Daemon-Prince-of-Tzeentch');
+    s = s.replaceAll('Daemon-Prince-of-Tzeentch-With-Wings', 'Daemon-Prince-of-Tzeentch-with-Wings');
+    s = s.replaceAll('Lord-Of-Change', 'Lord-of-Change');
+    s = s.replaceAll('Tzaangor-Enlightened-With-Fatecaster-Greatbows', 'Tzaangor-Enlightened-with-Fatecaster-Greatbows');
+  }
+  else if (faction == "Chaos Daemons")
+  {
+    s = s.replaceAll('Daemon-Prince-Of-Chaos', 'Daemon-Prince-of-Chaos');
+    s = s.replaceAll('Daemon-Prince-of-Chaos-With-Wings', 'Daemon-Prince-Of-Chaos-With-Wings');
+    s = s.replaceAll('Lord-Of-Change', 'Lord-of-Change');
+    s = s.replaceAll('Rendmaster-on', 'Rendmaster-On');    
+    s = s.replaceAll('Syll-Esske', 'Syll-esske');    
   }
   
 
@@ -121,11 +129,18 @@ async function fetchAllWithLimit(urls, concurrency = UNIT_FETCH_CONCURRENCY) {
         if (cached) { out[idx] = cached; continue; }
 
         const resp = await fetch(url, { headers: { 'User-Agent': 'Node.js' } });
-        if (!resp.ok) {
+        if (!resp.ok) {//Chaos Daemons Check
+        const resp2 = await fetch('https://wahapedia.ru/wh40k10ed/factions/chaos-daemons/' +url.substring(url.lastIndexOf("/")+1), { headers: { 'User-Agent': 'Node.js' } });
+        if (!resp2.ok) {
           out[idx] = null;
           console.warn('fetch failed', url, resp.status);
           continue;
         }
+        const txt2 = await resp2.text();
+        cacheSet(url, txt2);
+        out[idx] = txt2;
+        continue;
+      }
         const txt = await resp.text();
         cacheSet(url, txt);
         out[idx] = txt;
@@ -155,7 +170,16 @@ function parseArmyText(armyText) {
   let factionUrl = makeSlug(faction).toLowerCase();
   factionUrl = factionUrl.replace(/aeldar/g, 'aeldari');
 
-  let detachment = lines[2] || '';
+  let detachment = '';
+  let chapter = '';
+  if (factionUrl === 'space-marines')
+  {
+    chapter = lines[2] || '';
+    detachment = lines[3] || '';
+  }  
+  else
+    detachment = lines[2] || '';
+
   if (detachment.includes('(')) detachment = detachment.substring(0, detachment.indexOf('(')).trim();
   ['Onslaught', 'Incursion', 'Strike Force'].forEach(tok => {
     if (detachment.includes(tok)) detachment = detachment.substring(0, detachment.indexOf(tok)).trim();
@@ -163,6 +187,7 @@ function parseArmyText(armyText) {
 
   // find units starting at index 3 (skip potential extra morph lines)
   let index = 3;
+  if (factionUrl === 'space-marines') index = 5; // space marines have extra lines for chapter and detachment type
   if (/Strike Force|Onslaught|Incursion/i.test(lines[3] || '')) index++;
 
   const unitNames = [];
@@ -184,11 +209,19 @@ function parseArmyText(armyText) {
       let unitUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}/${unitSlug}`;
       if (factionUrl == "world-eaters" || factionUrl == "chaos-space-marines" || factionUrl == "death-guard" || factionUrl == "thousand-sons" || factionUrl == "chaos-daemons" || factionUrl == "emporer-s-children")
       {
-        if (unitSlug.includes("Knight"))
+        if (unitSlug.includes("Knight") || unitSlug.includes("War-Dog"))
         {
           unitUrl = `https://wahapedia.ru/wh40k10ed/factions/chaos-knights/${unitSlug}`;
         }
+      }  
+      if (factionUrl == "space-marines" || factionUrl == "adeptus-custodes" || factionUrl == "adepta-sororitas" || factionUrl == "adeptus-mechanicus" || factionUrl == "chaos-daemons" || factionUrl == "emporer-s-children")
+      {
+        if (unitSlug.includes("Knight") || unitSlug.includes("Armiger"))
+        {
+          unitUrl = `https://wahapedia.ru/wh40k10ed/factions/imperial-knights/${unitSlug}`;
+        }
       }   
+
       unitUrls.push(unitUrl);
 
       // collect following attack lines (bullets ◦ or •)
@@ -223,7 +256,8 @@ function parseArmyText(armyText) {
     detachment,
     unitNames: uniqueNames,
     unitUrls: uniqueUrls,
-    unitAttackList
+    unitAttackList,
+    chapter
   };
 }
 
@@ -314,11 +348,20 @@ app.post('/Make-Peeps', (req, res) =>
       detachment,
       unitNames,
       unitUrls,
-      unitAttackList
+      unitAttackList,
+      chapter
     } = parsed;
 
     // prepare common URLs
-    const armyNameUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}`;
+    let armyNameUrl = '';
+    if (chapter != '')
+    {
+      armyNameUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}/${makeSlug(chapter).toLowerCase()}`;
+    }
+    else
+    {
+      armyNameUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}`;
+    }
     const stratsUrl = 'https://wahapedia.ru/wh40k10ed/the-rules/core-rules/';
 
     
@@ -338,6 +381,12 @@ app.post('/Make-Peeps', (req, res) =>
         if (cached) return cached;
         const r = await fetch(armyNameUrl);
         const t = await r.text();
+        if (t == null) {
+        const rt = await fetch('https://wahapedia.ru/wh40k10ed/the-rules/chaos-daemons/' +armyNameUrl.substring(armyNameUrl.lastIndexOf("/")+1));
+        const tt = await rt.text();
+        cacheSet(armyNameUrl, tt);
+        return tt;
+        }  
         cacheSet(armyNameUrl, t);
         return t;
       })()

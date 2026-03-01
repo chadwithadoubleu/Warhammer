@@ -361,29 +361,29 @@ function hideNonKeepElements(selector, keepSet) {
 
 function buildKeepSet3(detachmentName) {
     const keepSet3 = new Set();
-    const columns2Elements = document.querySelectorAll(".Columns2");
-    
-    columns2Elements.forEach(el => {
-        const parent = el.parentElement;
-        if (!parent) return;
-        
-        const parentText = parent.textContent.toLowerCase();
-        if (parentText.includes(detachmentName) && 
-            !el.textContent.includes("If your Army Faction is") && 
-            parent.className !== "BreakInsideAvoid") {
-            
-            // Add element and descendants
-            keepSet3.add(el);
-            const descendants = el.querySelectorAll("*");
-            descendants.forEach(descendant => keepSet3.add(descendant));
-            
-            // Add ancestors
-            let ancestor = parent;
-            while (ancestor) {
-                keepSet3.add(ancestor);
-                ancestor = ancestor.parentElement;
-            }
-        }
+          const columns2Elements = document.querySelectorAll(".Columns2");
+          
+          columns2Elements.forEach(el => {
+              const parent = el.parentElement;
+              if (!parent) return;
+              
+              const parentText = parent.textContent.toLowerCase();
+              if (parentText.includes(detachmentName) && 
+                  !el.textContent.includes("If your Army Faction is") && 
+                  parent.className !== "BreakInsideAvoid") {
+                  
+                  // Add element and descendants
+                  keepSet3.add(el);
+                  const descendants = el.querySelectorAll("*");
+                  descendants.forEach(descendant => keepSet3.add(descendant));
+                  
+                  // Add ancestors
+                  let ancestor = parent;
+                  while (ancestor) {
+                      keepSet3.add(ancestor);
+                      ancestor = ancestor.parentElement;
+                  }
+              }
     });
     
     return keepSet3;
