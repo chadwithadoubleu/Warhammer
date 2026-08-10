@@ -130,7 +130,7 @@ async function fetchAllWithLimit(urls, concurrency = UNIT_FETCH_CONCURRENCY) {
 
         const resp = await fetch(url, { headers: { 'User-Agent': 'Node.js' } });
         if (!resp.ok) {//Chaos Daemons Check
-        const resp2 = await fetch('https://wahapedia.ru/wh40k10ed/factions/chaos-daemons/' +url.substring(url.lastIndexOf("/")+1), { headers: { 'User-Agent': 'Node.js' } });
+        const resp2 = await fetch('https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/' +url.substring(url.lastIndexOf("/")+1), { headers: { 'User-Agent': 'Node.js' } });
         if (!resp2.ok) {
           out[idx] = null;
           console.warn('fetch failed', url, resp.status);
@@ -206,19 +206,19 @@ function parseArmyText(armyText) {
       let unitSlug = makeSlug(unitName, faction);
       // some heuristics for wahapedia capitalization might be needed; keep it simple
       // example base:
-      let unitUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}/${unitSlug}`;
+      let unitUrl = `https://wahapedia.ru/wh40k11ed/factions/${factionUrl}/${unitSlug}`;
       if (factionUrl == "world-eaters" || factionUrl == "chaos-space-marines" || factionUrl == "death-guard" || factionUrl == "thousand-sons" || factionUrl == "chaos-daemons" || factionUrl == "emporer-s-children")
       {
         if (unitSlug.includes("Knight") || unitSlug.includes("War-Dog"))
         {
-          unitUrl = `https://wahapedia.ru/wh40k10ed/factions/chaos-knights/${unitSlug}`;
+          unitUrl = `https://wahapedia.ru/wh40k11ed/factions/chaos-knights/${unitSlug}`;
         }
       }  
       if (factionUrl == "space-marines" || factionUrl == "adeptus-custodes" || factionUrl == "adepta-sororitas" || factionUrl == "adeptus-mechanicus" || factionUrl == "chaos-daemons" || factionUrl == "emporer-s-children")
       {
         if (unitSlug.includes("Knight") || unitSlug.includes("Armiger"))
         {
-          unitUrl = `https://wahapedia.ru/wh40k10ed/factions/imperial-knights/${unitSlug}`;
+          unitUrl = `https://wahapedia.ru/wh40k11ed/factions/imperial-knights/${unitSlug}`;
         }
       }   
 
@@ -356,13 +356,13 @@ app.post('/Make-Peeps', (req, res) =>
     let armyNameUrl = '';
     if (chapter != '')
     {
-      armyNameUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}/${makeSlug(chapter).toLowerCase()}`;
+      armyNameUrl = `https://wahapedia.ru/wh40k11ed/factions/${factionUrl}/${makeSlug(chapter).toLowerCase()}`;
     }
     else
     {
-      armyNameUrl = `https://wahapedia.ru/wh40k10ed/factions/${factionUrl}`;
+      armyNameUrl = `https://wahapedia.ru/wh40k11ed/factions/${factionUrl}`;
     }
-    const stratsUrl = 'https://wahapedia.ru/wh40k10ed/the-rules/core-rules/';
+    const stratsUrl = 'https://wahapedia.ru/wh40k11ed/the-rules/core-rules/';
 
     
     const [unitArray, stratsText, armyPageText] = await Promise.all([
@@ -382,7 +382,7 @@ app.post('/Make-Peeps', (req, res) =>
         const r = await fetch(armyNameUrl);
         const t = await r.text();
         if (t == null) {
-        const rt = await fetch('https://wahapedia.ru/wh40k10ed/the-rules/chaos-daemons/' +armyNameUrl.substring(armyNameUrl.lastIndexOf("/")+1));
+        const rt = await fetch('https://wahapedia.ru/wh40k11ed/the-rules/chaos-daemons/' +armyNameUrl.substring(armyNameUrl.lastIndexOf("/")+1));
         const tt = await rt.text();
         cacheSet(armyNameUrl, tt);
         return tt;
@@ -397,7 +397,7 @@ app.post('/Make-Peeps', (req, res) =>
       try 
       {
         let htmlContent = '';
-        let response = await fetch("https://wahapedia.ru/wh40k10ed/the-rules/core-rules/");
+        let response = await fetch("https://wahapedia.ru/wh40k11ed/the-rules/core-rules/");
         htmlContent = await response.text();
         console.log("Fetched Strats");
         
